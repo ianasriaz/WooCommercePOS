@@ -268,7 +268,7 @@ function PosTerminal() {
   const updateProducts = usePosStore((s) => s.updateProducts);
   const addToCart = usePosStore((s) => s.addToCart);
   const removeFromCart = usePosStore((s) => s.removeFromCart);
-  const updateCartItemQuantity = usePosStore((s) => s.updateCartItemQuantity);
+  const updateQuantity = usePosStore((s) => s.updateQuantity);
   const clearCart = usePosStore((s) => s.clearCart);
   const cacheVariations = usePosStore((s) => s.cacheVariations);
   const recordPosOrder = usePosStore((s) => s.recordPosOrder);
@@ -542,7 +542,7 @@ function PosTerminal() {
       return;
     }
 
-    updateCartItemQuantity(item.id, qty, item.variation_id);
+    updateQuantity(item.id, item.variation_id ?? null, qty);
   };
 
   const commitQuantityDraft = async (item) => {

@@ -265,7 +265,7 @@ export const usePosStore = create(
         lastSyncTimestamp: state.lastSyncTimestamp,
       }),
       onRehydrateStorage: () => (state) => {
-        state.setHasHydrated(true);
+        state?.setHasHydrated(true);
       },
     },
   ),
