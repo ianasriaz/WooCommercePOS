@@ -215,12 +215,20 @@ const ProductImage = ({ src, alt }) => {
   const [loaded, setLoaded] = useState(false);
   const [err, setErr] = useState(false);
 
+  useEffect(() => {
+    setLoaded(false);
+    setErr(false);
+  }, [src]);
+
   return (
     <div style={{ position: 'relative', width: '100%', height: '100%', background: T.canvas, overflow: 'hidden' }}>
       {!loaded && !err && <Skel w="100%" h="100%" radius={0} />}
       {!err ? (
         <img
-          src={src} alt={alt}
+          src={src}
+          alt={alt}
+          loading="lazy"
+          referrerPolicy="no-referrer"
           onLoad={() => setLoaded(true)}
           onError={() => { setErr(true); setLoaded(true); }}
           style={{

@@ -278,3 +278,23 @@ No application logic in [src](../src) was modified during this documentation pha
 
 ### Verification Performed
 - Verified production build with `npm run build` (0 errors).
+
+---
+
+## [2026-12-16] Fix Product Images Blocked by Store Hotlink Protection (403 Forbidden)
+
+### What changed
+- **Added `referrerPolicy="no-referrer"` and `loading="lazy"` (`src/pages/PosTerminal.jsx`)**: Updated `ProductImage` so image requests omit third-party `Referer` headers and reset load/error state when `src` changes.
+- **Added Global No-Referrer Meta Policy (`index.html`)**: Added `<meta name="referrer" content="no-referrer" />` so external WooCommerce media assets load reliably without triggering Cloudflare hotlink 403 blocks.
+
+### Why
+- Client WooCommerce stores behind Cloudflare Hotlink Protection (`3conlinestore.com`) returned `403 Forbidden` when the browser sent `Referer: https://woo-commerce-pos.vercel.app/`, causing all product cards on `/sale` to render the fallback box icon. Omitting `Referer` returns `200 OK`.
+
+### Files Touched
+- `src/pages/PosTerminal.jsx`
+- `index.html`
+- `.docs/AI_CHANGELOG.md`
+
+### Verification Performed
+- Verified `3conlinestore.com` image URL returns `403` with `Referer` and `200 image/png` without `Referer`.
+- Verified production build with `npm run build` (0 errors).
