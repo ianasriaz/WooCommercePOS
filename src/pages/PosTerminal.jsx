@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { checkStock, createPosOrder, fetchProduct, fetchProducts, fetchVariations } from '../api/wc-client';
+import { createPosOrder, fetchProducts, fetchVariations } from '../api/wc-client';
 import ReceiptModal from '../components/ReceiptModal';
 import { useBarcodeScanner } from '../hooks/useBarcodeScanner';
 import { usePosStore } from '../store/usePosStore';
@@ -272,6 +272,7 @@ function PosTerminal() {
   const clearCart = usePosStore((s) => s.clearCart);
   const cacheVariations = usePosStore((s) => s.cacheVariations);
   const recordPosOrder = usePosStore((s) => s.recordPosOrder);
+  const deductStockForCart = usePosStore((s) => s.deductStockForCart);
 
   const [isFullscreen, setIsFullscreen] = useState(Boolean(document.fullscreenElement));
   useEffect(() => {
@@ -423,8 +424,10 @@ function PosTerminal() {
     setScanNotice({ type: 'error', text: `No product matches barcode "${code}".` });
   };
 
-  useBarcodeScanner((barcode) => {
-    handleBarcodeScan(barcode);
+  useBarcodeScanner({
+    onScan: (barcode) => {
+      handleBarcodeScan(barcode);
+    },
   });
 
   // Instant 0ms SWR hydration from IndexedDB
@@ -662,10 +665,9 @@ function PosTerminal() {
     if (cart.length === 0 || isCheckingOut) return;
     setIsCheckingOut(true);
     setCheckoutError('');
-    setCheckoutStage('Validating inventory…');
+    setCheckoutStage('Submitting order…');
 
     try {
-      setCheckoutStage('Submitting order…');
       const orderPayload = {
         status: 'completed',
         payment_method: paymentOption === 'cash' ? 'pos_cash' : 'bacs',
@@ -694,6 +696,7 @@ function PosTerminal() {
       const createdOrder = await createPosOrder(orderPayload);
       playPosSound('checkout');
       recordPosOrder(createdOrder);
+      deductStockForCart(cart);
 
       setCompletedOrder({
         ...createdOrder,

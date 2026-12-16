@@ -381,7 +381,7 @@ function PosDashboard() {
       // 1. Fetch Today's Sales in parallel (POS + Online Web orders)
       const salesPromise = fetchTodaysSales()
         .then((sales) => {
-          if (Array.isArray(sales) && sales.length > 0) {
+          if (Array.isArray(sales)) {
             reconcilePosOrders(sales);
           }
           setTodayOrders(mergeOrders(sales));
@@ -436,7 +436,7 @@ function PosDashboard() {
           lastSyncTimestamp ? fetchProducts(lastSyncTimestamp) : Promise.resolve(null),
         ]);
         if (alive) {
-          if (Array.isArray(sales) && sales.length > 0) {
+          if (Array.isArray(sales)) {
             reconcilePosOrders(sales);
           }
           setTodayOrders(mergeOrders(sales));

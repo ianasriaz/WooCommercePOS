@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../store/useAuthStore';
 
 // Simple theme matching the rest of the POS
@@ -15,10 +15,16 @@ const T = {
 
 const Login = () => {
   const [key, setKey] = useState('');
+  const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
+  const hasHydrated = useAuthStore((state) => state._hasHydrated);
   const loginWithLicenseKey = useAuthStore((state) => state.loginWithLicenseKey);
   const isLoading = useAuthStore((state) => state.isLoading);
   const error = useAuthStore((state) => state.error);
   const navigate = useNavigate();
+
+  if (hasHydrated && isLoggedIn) {
+    return <Navigate to="/" replace />;
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault();

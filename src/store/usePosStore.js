@@ -244,6 +244,15 @@ export const usePosStore = create(
 
       clearCart: () => set({ cart: [] }),
 
+      resetStore: () => set({
+        products: [],
+        cart: [],
+        variationsCache: {},
+        printedBarcodes: [],
+        posOrders: [],
+        lastSyncTimestamp: null,
+      }),
+
       cartTotal: () => {
         const { cart } = get();
 

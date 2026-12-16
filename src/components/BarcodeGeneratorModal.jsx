@@ -292,8 +292,8 @@ export default function BarcodeGeneratorModal({ onClose }) {
   });
 
   const Checkbox = ({ checked, onChange }) => (
-    <div onClick={onChange} style={{ width: 20, height: 20, borderRadius: 5, border: `2px solid ${checked ? T.accent : '#cbd5e1'}`, background: checked ? T.accent : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', transition: 'all 0.1s', flexShrink: 0 }}>
-      {checked && <IcoCheck s={13} color="#fff" />}
+    <div onClick={onChange} style={{ width: 20, height: 20, borderRadius: 5, border: `2px solid ${checked ? T.accent : '#cbd5e1'}`, background: checked ? T.accent : 'transparent', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', transition: 'all 0.1s', flexShrink: 0 }}>
+      {checked && <IcoCheck s={13} />}
     </div>
   );
 

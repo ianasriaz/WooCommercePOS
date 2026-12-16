@@ -249,3 +249,32 @@ No application logic in [src](../src) was modified during this documentation pha
 
 
 
+
+---
+
+## [2026-12-16] Viva & Production Hardening: Barcode Hook, Optimistic Stock Deduction, Logout Store Reset & Env Template
+
+### What changed
+- **Fixed Global Barcode Scanner Hook Invocation (`src/pages/PosTerminal.jsx`)**: Updated `useBarcodeScanner` call to pass `{ onScan: (barcode) => handleBarcodeScan(barcode) }` matching the hook's options-object signature, and removed unused `checkStock`/`fetchProduct` imports.
+- **Wired Optimistic Stock Deduction on Checkout (`src/pages/PosTerminal.jsx`)**: Selected `deductStockForCart` from `usePosStore` and invoked `deductStockForCart(cart)` immediately upon successful order creation.
+- **Added Store Reset on Logout (`src/store/usePosStore.js`, `src/store/useAuthStore.js`)**: Added `resetStore()` to `usePosStore` and invoked it inside `useAuthStore.logout()` to prevent cached catalog/order leakage when switching stores.
+- **Fixed Empty-Sales Order Reconciliation (`src/pages/PosDashboard.jsx`)**: Invoked `reconcilePosOrders(sales)` whenever `Array.isArray(sales)` is true (including empty arrays) so trashing the final remaining order of the day in WP Admin purges it cleanly from IndexedDB.
+- **UI & Auth Polish (`src/components/BarcodeGeneratorModal.jsx`, `src/pages/Login.jsx`)**: Fixed white checkmark contrast inside selected checkboxes in Barcode Studio, and redirected already-authenticated users from `/login` to `/`.
+- **Repository Hygiene (`.env.example`, `README.md`)**: Added `.env.example` template for Supabase configuration and updated `README.md` setup instructions.
+
+### Why
+- Resolves silent failure of global HID barcode scanning outside the focused search input, ensures local inventory decrements immediately on checkout, prevents multi-store cache leakage on sign-out, and makes onboarding/setup reproducible via `.env.example`.
+
+### Files Touched
+- `.env.example`
+- `README.md`
+- `src/pages/PosTerminal.jsx`
+- `src/pages/PosDashboard.jsx`
+- `src/pages/Login.jsx`
+- `src/components/BarcodeGeneratorModal.jsx`
+- `src/store/usePosStore.js`
+- `src/store/useAuthStore.js`
+- `.docs/AI_CHANGELOG.md`
+
+### Verification Performed
+- Verified production build with `npm run build` (0 errors).

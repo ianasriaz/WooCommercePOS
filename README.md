@@ -25,7 +25,8 @@ Developed as the **Full Stack Web Development Lab — Semester Project** at **Ai
 ## Setup & Run
 ```bash
 npm install
-# Configure VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env
+cp .env.example .env
+# Fill in VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env
 npm run dev
 ```
 

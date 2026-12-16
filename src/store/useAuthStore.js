@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import { checkSupabaseConfig, getSupabaseClient } from '../api/supabaseClient';
 import { idbStorage } from './idb-storage';
+import { usePosStore } from './usePosStore';
 
 export const useAuthStore = create(
   persist(
@@ -84,6 +85,7 @@ export const useAuthStore = create(
       },
 
       logout: () => {
+        usePosStore.getState().resetStore();
         set({
           isLoggedIn: false,
           licenseKey: null,
